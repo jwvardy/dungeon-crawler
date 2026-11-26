@@ -1,0 +1,4 @@
+#.gitignore for dungeon-crawler
+*.log
+.env
+desktop.ini
