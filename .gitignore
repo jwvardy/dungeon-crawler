@@ -2,3 +2,4 @@
 *.log
 .env
 desktop.ini
+__pycache__/
