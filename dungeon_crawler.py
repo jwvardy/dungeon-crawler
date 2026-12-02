@@ -1,4 +1,7 @@
 import dungeon as d
+import pickle
+import os
+import sys
 
 def main():
     d.display_title()
@@ -7,34 +10,35 @@ def main():
         command = input("\nEnter your choice: ")
         if command == "1":
             #initialize player, load inventory list,  start game
-            d.display_menu2()
-            command = input("\nEnter your choice: ")
-            if command == "1":
-                #explore next room
-                pass
-            elif command == "2":
-                #view player inventory
-                pass
-            elif command == "3":
-                #use a healing potion if one found in inventory, error if none in inventory
-                pass
-            elif command == "4":
-                #save game
-                pass
-            elif command == "5":
-                break
+            print(f"\n===== NEW GAME =====")
+            player = d.init_player()
+            d.save_player(player)
+            print()
+            d.display_title()
+            d.display_player(player)
+            print()
+            #command menu, play game
+            d.run_game(player)
         elif command == "2":
             #check for game file
-            #if player data found:
+            if os.path.isfile("dungeon_save.dat"):
+                #if player data found:
+                player = d.load_player()
+                d.display_title()
+                d.display_player(player)
+                print()
                 #command menu, play game
+                d.run_game(player)
             #if no player data found:
+            else:
                 #error message, back to menu
-            pass
+                print("Save data not found.\nBack to main menu.")
+                continue
         elif command == "3":
             break
         else:
             print("Invalid command. Please try again.")
-    print("Thanks for playing!")
+    print("\nThanks for playing!")
 
 if __name__ == "__main__":
     main()
