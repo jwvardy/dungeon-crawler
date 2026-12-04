@@ -1,12 +1,10 @@
 import dungeon as d
-import pickle
 import os
-import sys
 
 def main():
-    d.display_title()
-    d.display_menu1()
     while True:
+        d.display_title()
+        d.display_menu1()
         command = input("\nEnter your choice: ")
         if command == "1":
             #initialize player, load inventory list,  start game
@@ -15,8 +13,6 @@ def main():
             d.save_player(player)
             print()
             d.display_title()
-            d.display_player(player)
-            print()
             #command menu, play game
             d.run_game(player)
         elif command == "2":
@@ -25,8 +21,7 @@ def main():
                 #if player data found:
                 player = d.load_player()
                 d.display_title()
-                d.display_player(player)
-                print()
+                print(f"\nWelcome back, {player[0]}!")
                 #command menu, play game
                 d.run_game(player)
             #if no player data found:
